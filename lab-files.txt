@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""
+Create educational reverse-shell lab project files.
+Run: python3 lab-files.txt
+Output: ./reverse-shell-lab-edu/ with all files ready for GitHub
+"""
+import os
+import textwrap
+
+BASE = "reverse-shell-lab-edu"
+os.makedirs(BASE, exist_ok=True)
+
+FILES = {}
+
+FILES["README.md"] = """# Reverse Shell Lab — Educational (Isolated VM Only)
+
+⚠️ **DISCLAIMER**
+This project is a **university lab exercise** demonstrating how reverse
+shells work in an **isolated Virtual Machine environment**. It is NOT
+intended for use against real systems. Using it against systems you do
+not own is **illegal** and unethical.
+
+## Overview
+- `listener_edu.py` — server (runs on host machine)
+- `backdoor_edu.py` — client (runs inside the VM)
+- Communication: length-prefixed JSON over TCP
+- File transfer: base64-encoded
+
+## What this lab demonstrates
+1. TCP socket programming
+2. Message framing (4-byte length prefix)
+3. `subprocess` command execution
+4. Base64 file read/write
+5. Directory navigation
+
+## Safety measures
+- Client defaults to `127.0.0.1`
+- Host/port read from **environment variables** — no hardcoded IPs
+- No persistence, no evasion, no obfuscation
+- Intended network: **Host-Only adapter** between host and VM
+- Only tested against a local VM
+
+## Requirements
+- Python 3.8+
+- VirtualBox / VMware with Host-Only network
+
+## Setup
+
+### 1. Host machine (listener)
+```bash
+LAB_HOST=0.0.0.0 LAB_PORT=4444 python3 listener_edu.py
